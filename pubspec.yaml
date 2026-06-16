@@ -1,0 +1,72 @@
+name: workreport_ai
+description: "WorkReport AI - AI Daily Field Report + Manager Dashboard for Indian SMEs"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  flutter_riverpod: ^2.6.1
+  riverpod_annotation: ^2.6.1
+
+  # Firebase
+  firebase_core: ^3.13.0
+  firebase_auth: ^5.5.2
+  cloud_firestore: ^5.6.6
+  firebase_storage: ^12.4.5
+  firebase_messaging: ^15.2.5
+
+  # Local storage
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  shared_preferences: ^2.5.3
+
+  # Navigation & UI
+  go_router: ^15.1.2
+  fl_chart: ^0.70.2
+  cached_network_image: ^3.4.1
+  shimmer: ^3.0.0
+
+  # PDF & sharing
+  pdf: ^3.11.3
+  printing: ^5.14.2
+  share_plus: ^11.0.0
+  url_launcher: ^6.3.1
+
+  # Speech
+  speech_to_text: ^7.0.0
+  flutter_tts: ^4.2.2
+
+  # Location & media
+  geolocator: ^13.0.4
+  permission_handler: ^11.4.0
+  image_picker: ^1.1.2
+
+  # Networking & utils
+  http: ^1.3.0
+  intl: ^0.20.2
+  uuid: ^4.5.1
+  equatable: ^2.0.7
+  connectivity_plus: ^6.1.4
+  path_provider: ^2.1.5
+  flutter_local_notifications: ^19.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  build_runner: ^2.4.15
+  riverpod_generator: ^2.6.5
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/icons/

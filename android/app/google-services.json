@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1028413816429",
+    "project_id": "workreportai",
+    "storage_bucket": "workreportai.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1028413816429:android:0a5fb915973ecbddc4c964",
+        "android_client_info": {
+          "package_name": "com.Company.WorkReportAI"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD-WMSRznhkVm_lzFciLwEiQeVO6xcn6Zw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

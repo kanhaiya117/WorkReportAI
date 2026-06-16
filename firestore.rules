@@ -1,0 +1,123 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isManager() {
+      return isAuthenticated() &&
+        getUserData().role in ['manager', 'admin'];
+    }
+
+    function isEmployee() {
+      return isAuthenticated() &&
+        getUserData().role == 'employee';
+    }
+
+    function belongsToCompany(companyId) {
+      return isAuthenticated() &&
+        getUserData().companyId == companyId;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Users collection
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isManager();
+      allow create: if isOwner(userId);
+      allow update: if isOwner(userId);
+      allow delete: if false;
+    }
+
+    // Companies collection
+    match /companies/{companyId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated();
+      allow update: if belongsToCompany(companyId) && isManager();
+      allow delete: if false;
+    }
+
+    // Employees collection
+    match /employees/{employeeId} {
+      allow read: if belongsToCompany(resource.data.companyId);
+      allow create: if isAuthenticated();
+      allow update: if belongsToCompany(resource.data.companyId) && isManager();
+      allow delete: if false;
+    }
+
+    // Reports collection - employees see own, managers see company
+    match /reports/{reportId} {
+      allow read: if isOwner(resource.data.employeeId) ||
+        (belongsToCompany(resource.data.companyId) && isManager());
+      allow create: if isAuthenticated() &&
+        request.resource.data.employeeId == request.auth.uid;
+      allow update: if isOwner(resource.data.employeeId) ||
+        (belongsToCompany(resource.data.companyId) && isManager());
+      allow delete: if false;
+    }
+
+    // Attendance collection
+    match /attendance/{attendanceId} {
+      allow read: if isOwner(resource.data.employeeId) ||
+        (belongsToCompany(resource.data.companyId) && isManager());
+      allow create: if isAuthenticated() &&
+        request.resource.data.employeeId == request.auth.uid;
+      allow update: if isOwner(resource.data.employeeId);
+      allow delete: if false;
+    }
+
+    // Visits collection
+    match /visits/{visitId} {
+      allow read: if belongsToCompany(resource.data.companyId);
+      allow create: if isAuthenticated();
+      allow update: if isOwner(resource.data.employeeId);
+      allow delete: if false;
+    }
+
+    // Expenses collection
+    match /expenses/{expenseId} {
+      allow read: if isOwner(resource.data.employeeId) ||
+        (belongsToCompany(resource.data.companyId) && isManager());
+      allow create: if isAuthenticated();
+      allow update: if isOwner(resource.data.employeeId);
+      allow delete: if false;
+    }
+
+    // Clients collection
+    match /clients/{clientId} {
+      allow read: if belongsToCompany(resource.data.companyId);
+      allow create, update: if belongsToCompany(request.resource.data.companyId);
+      allow delete: if belongsToCompany(resource.data.companyId) && isManager();
+    }
+
+    // Subscriptions collection
+    match /subscriptions/{subscriptionId} {
+      allow read: if belongsToCompany(resource.data.companyId);
+      allow create, update: if belongsToCompany(request.resource.data.companyId) && isManager();
+      allow delete: if false;
+    }
+
+    // Notifications collection
+    match /notifications/{notificationId} {
+      allow read: if isOwner(resource.data.userId);
+      allow create: if isAuthenticated();
+      allow update: if isOwner(resource.data.userId);
+      allow delete: if isOwner(resource.data.userId);
+    }
+
+    // Settings collection
+    match /settings/{settingId} {
+      allow read: if belongsToCompany(resource.data.companyId);
+      allow write: if belongsToCompany(request.resource.data.companyId) && isManager();
+    }
+  }
+}
